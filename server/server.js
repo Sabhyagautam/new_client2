@@ -16,13 +16,13 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: { 
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
-    credentials: true 
+    origin: '*',
+    credentials: false
   }
 });
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 // Connect to MongoDB
